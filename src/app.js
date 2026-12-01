@@ -43,6 +43,9 @@ function mount(basePath, modulePath) {
   }
 }
 
+//health path check
+app.get('/api/health',(req,res) => res.json({ status: 'ok' }));
+
 mount('/api/users', './users/users.routes');
 mount('/api/ledger', './ledger/ledger.routes');
 mount('/api/products', './products/products.routes');
