@@ -43,7 +43,8 @@ function toScaled(value, scale) {
  */
 function computeQuote({ totalPool, optionPool, stake, marginScaled }) {
   const s = BigInt(stake);
-  let m100 = ((BigInt(totalPool) + s) * (10_000n - marginScaled)) / ((BigInt(optionPool) + s) * 100n);
+  const denom = BigInt(optionPool) > 0n ? BigInt(optionPool) : 1n; // avoid divide-by-zero
+  let m100 = (BigInt(totalPool) * (10_000n - marginScaled)) / (denom * 100n);
   if (m100 < 100n) m100 = 100n;
   const payout = (s * m100) / 100n;
   return {
