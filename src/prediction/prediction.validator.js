@@ -47,7 +47,7 @@ const createEventSchema = z
   .object({
     question: text('Question', 5, 200),
     description: z.preprocess(emptyToNull, text('Description', 1, 1000).nullable()).optional(),
-    options: z.array(optionSchema).min(2, 'An event needs at least 2 options').max(10, 'At most 10 options'),
+    options: z.array(optionSchema).min(2, 'An event needs at least 2 options').max(15, 'At most 15 options'),
     maxBetPoints: points('Maximum bet', 1, 1_000_000_000),
     closesAt,
     houseMargin: houseMargin.default('0'),
